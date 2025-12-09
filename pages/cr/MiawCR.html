@@ -1,70 +1,161 @@
 <html>
-    <body>
-        <h3 style="color:coral">MTL STG Live Chat By iiG Support Team</h3>
-        <h4 style="color:cornflowerblue">** จัดทำขึ้นเพื่อใช้ทดสอบฟังก์ชั่น Live Chat ของ MTL STG Sandbox</h4>
-        <h4 style="color:darkcyan">** Public Date: 23/12/2022 18.00 น.</h4>
-        <h4 style="color:brown">** หากพบปัญหาการใช้งานรบกวนติดต่อทีม iiG Support **</h4>
+<head>
+    <title>MTL POC Messaging</title>
+    <style>
+        /* Hide the default Salesforce button */
+        .embeddedServiceHelpButton .helpButton .uiButton { display: none !important; }
 
-        <button onclick="startChat()">Start Chat</button>
+        /* Basic styling for the page */
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h3, h4 { margin-top: 0; }
+
+        /* Modal styles */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.5); 
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 25px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #customLaunchButton, #startMessagingBtn {
+            background-color: #0056b3;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        #startMessagingBtn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        #topicSelect { width: 100%; padding: 8px; margin-bottom: 20px; }
+        .consent-container { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h3 style="color:coral">MTL POC Messaging In App Web</h3>
+    <h4 style="color:cornflowerblue">** จัดทำขึ้นเพื่อใช้ทดสอบฟังก์ชั่น Miaw ของ MTL Summer25 Sandbox</h4>
+
+    <!-- Our custom button to launch the chat -->
+    <button id="customLaunchButton" disabled>Chat with an Expert</button>
+    <p id="loadingStatus">Loading Messaging Service...</p>
+
+    <!-- The Pre-Chat Modal -->
+    <div id="prechatModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Chat with an Expert</h2>
+            <p>Please select a topic and provide your consent to begin.</p>
+            
+            <label for="topicSelect">Topic:</label>
+            <select id="topicSelect" name="topic">
+              <option value="Expert_Sales_1">สอบถามข้อมูลกับผู้เชี่ยวชาญ</option>
+            </select>
+
+            <div class="consent-container">
+                <input type="checkbox" id="consentCheckbox" name="consent">
+                <label for="consentCheckbox">I agree to the terms and conditions.</label>
+            </div>
+
+            <button id="startMessagingBtn" disabled>Start Messaging</button>
+        </div>
+    </div>
 
     <script type='text/javascript'>
-        var chatInitialized = false;
-        var chatListenerAdded = false;
 
+        // This function is called by the Salesforce bootstrap script's onload attribute.
         function initEmbeddedMessaging() {
-            if (chatInitialized) {
-                setTimeout(() => {
-                    embeddedservice_bootstrap.utilAPI.launchChat();
-                }, 100);
-                return;
-            }
-            chatInitialized = true;
             try {
+                console.log("Initializing Embedded Messaging on page load...");
                 embeddedservice_bootstrap.settings.language = 'en_US';
-                embeddedservice_bootstrap.settings.prechatGUI = { skip: true };
-
                 embeddedservice_bootstrap.init(
-	    			'00DIp0000000PfN',
-	    			'MiawCR',
-	    			'https://mtlcrmportal--summer25.sandbox.my.site.com/ESWMiawCR1752035462885',
-	    			{
-	    				scrt2URL: 'https://mtlcrmportal--summer25.sandbox.my.salesforce-scrt.com'
-	    			}
+                    '00DIp0000000PfN',
+                    'DemoFirstSolution',
+                    'https://mtlcrmportal--summer25.sandbox.my.site.com/ESWDemoFirstSolution1752479634864',
+                    { scrt2URL: 'https://mtlcrmportal--summer25.sandbox.my.salesforce-scrt.com' }
                 );
             } catch (err) {
-                console.error('Error loading Embedded Messaging: ', err);
+                console.error('Error during initEmbeddedMessaging: ', err);
             }
-        }
+        };
 
-        function isScriptLoaded(src) {
-            return document.querySelector('script[src="' + src + '"]') ? true : false;
-        }
+        // --- Get references to all our HTML elements ---
+        const modal = document.getElementById("prechatModal");
+        const customLaunchButton = document.getElementById("customLaunchButton");
+        const closeBtn = document.getElementsByClassName("close")[0];
+        const startMessagingBtn = document.getElementById("startMessagingBtn");
+        const consentCheckbox = document.getElementById("consentCheckbox");
+        const loadingStatus = document.getElementById("loadingStatus");
 
-        function startChat() {
-            if (!chatListenerAdded) {
-                chatListenerAdded = true;
-                window.addEventListener("onEmbeddedMessagingReady", () => {
-                    console.log("onEmbeddedMessagingReady event received. Will launch chat shortly.");
-                    setTimeout(() => {
-                        console.log("Attempting to launch chat now.");
-                        embeddedservice_bootstrap.utilAPI.launchChat();
-                    }, 100);
-                });
-            }
+        // --- Define what happens when the API is ready ---
+        window.addEventListener("onEmbeddedMessagingReady", () => {
+            console.log("Event: onEmbeddedMessagingReady. API is now available.");
+            
+            // Let's inspect the bootstrap object to see what functions are available.
+            console.log("INSPECT THIS OBJECT:", embeddedservice_bootstrap);
 
-            var bootstrapScript = 'https://mtlcrmportal--summer25.sandbox.my.site.com/ESWMiawCR1752035462885/assets/js/bootstrap.min.js';
-            if (!isScriptLoaded(bootstrapScript)) {
-                var script = document.createElement('script');
-                script.src = bootstrapScript;
-                script.onload = function () {
-                    initEmbeddedMessaging();
-                };
-                document.head.appendChild(script);
-            } else {
-                initEmbeddedMessaging();
-            }
-        }
+            // Hide the loading message and enable our custom button
+            loadingStatus.style.display = "none";
+            customLaunchButton.disabled = false;
+
+            // When the custom button is clicked, open the modal.
+            customLaunchButton.onclick = () => { modal.style.display = "block"; };
+
+            // When the final "Start Messaging" button is clicked...
+            startMessagingBtn.onclick = function() {
+                const selectedTopic = document.getElementById("topicSelect").value;
+                console.log(`Topic selected: ${selectedTopic}`);
+
+                // Use the Pre-Chat API to send data to Salesforce.
+                // IMPORTANT: Replace "hiddenprechat__c" with your custom field's API name.
+                embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({ "QueueID": "00GIp00000DFcnlMAD" });
+
+                // Close our custom modal.
+                modal.style.display = "none";
+
+                // Find the native Salesforce button that was hidden by our CSS and click it programmatically.
+                const salesforceButton = document.querySelector('#embeddedMessagingConversationButton');
+                if (salesforceButton) {
+                    console.log("Found the default Salesforce button. Programmatically clicking it to launch chat...");
+                    salesforceButton.click();
+                } else {
+                    console.error("Fatal Error: Could not find the native Salesforce chat button to click. DOM state:", document.body.innerHTML);
+                    alert("An error occurred while trying to open the chat window. The native button was not found.");
+                }
+            };
+        });
+
+        // --- General Modal and Consent Logic (can be set up immediately) ---
+        consentCheckbox.addEventListener('change', () => { startMessagingBtn.disabled = !consentCheckbox.checked; });
+        closeBtn.onclick = () => { modal.style.display = "none"; };
+        window.onclick = (event) => {
+            if (event.target == modal) modal.style.display = "none";
+        };
+
     </script>
-
-    </body>
+    <script type='text/javascript' src='https://mtlcrmportal--summer25.sandbox.my.site.com/ESWDemoFirstSolution1752479634864/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+</body>
 </html>
