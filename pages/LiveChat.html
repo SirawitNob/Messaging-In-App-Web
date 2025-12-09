@@ -1,0 +1,1090 @@
+<html>
+    <style type='text/css'>
+        <link href="https://fonts.googleapis.com/css?family=Ubuntu" rel="stylesheet" / >
+
+        font-face {
+            font-family: kalatexatext-bold;
+            src: url(../stylesheets/fonts/KaLaTeXaText-Bold.woff);
+        }
+
+        font-face {
+            font-family: kalatexatext;
+            src: url(../stylesheets/fonts/KaLaTeXaText-Regular.woff);
+        }
+
+        font-face {
+            font-family: ubuntu;
+            src: url(../stylesheets/fonts/ubuntu-mono-v9-latin-regular.woff);
+        }
+
+        h1,
+        h2,
+        h3,
+        span,
+        p,
+        button,
+        label,
+        .startButton,
+        input,
+        /* .uiOutputRichText,  */
+        .agentName,
+        .embeddedServiceLiveAgentStateChatHeader,
+        .extended,
+        .embeddedServiceSidebar.modalContainer {
+            font-family: ubuntu, kalatexatext;
+            color: #58595b;
+        }
+
+
+        .embeddedServiceHelpButton .helpButton .uiButton {
+            background-color: #e6007e;
+        }
+
+        .embeddedServiceSidebarHeader {
+            background-color: #e6007e;
+        }
+
+        .embeddedServiceHelpButton .helpButton {
+            position: fixed;
+            bottom: 0px;
+            right: 12px;
+            height: 46px;
+            -webkit-font-smoothing: subpixel-antialiased;
+        }
+
+        .required {
+            color: #c00d0d;
+        }
+
+        .embeddedServiceSidebarFormField .uiInput .required {
+            position: static !important;
+        }
+
+        /* -----------------------------checkbox------------------------------------- */
+        /* Hide the browser's default checkbox */
+        .fieldsList .css-checkbox {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        /* Create a custom checkbox */
+        .checkmark {
+            position: absolute;
+            top: 62px;
+            left: 0;
+            height: 15px;
+            width: 15px;
+            background-color: rgb(255, 255, 255);
+            border: 1px solid #dddee0;
+            border-radius: 3px;
+            z-index: -500;
+        }
+
+        /* On mouse-over, add a grey background color */
+        .fieldsList:hover input ~ .checkmark {
+            background-color: rgb(255, 255, 255);
+        }
+
+        /* When the checkbox is checked, add a blue background */
+        .fieldsList input:checked ~ .checkmark {
+            background-color: #e6007e;
+        }
+
+        /* Create the checkmark/indicator (hidden when not checked) */
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        /* Show the checkmark when checked */
+        .fieldsList input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        /* Style the checkmark/indicator */
+        .fieldsList .checkmark:after {
+            left: 5px;
+            top: 2px;
+            width: 3px;
+            height: 7px;
+            border: solid #ffff;
+            border-width: 0 2px 2px 0;
+            -webkit-transform: rotate(45deg);
+            -ms-transform: rotate(45deg);
+            transform: rotate(45deg);
+        }
+
+        .fieldsList input:checked {
+            background-color: #e6007e;
+            left: 9px;
+            top: 5px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 3px 3px 0;
+            -webkit-transform: rotate(45deg);
+            -ms-transform: rotate(45deg);
+            transform: rotate(45deg);
+        }
+
+        /* ///////////////////////////////////////////////////////////////////////////// */
+        .slds-col .uiInputCheckbox {
+            position: absolute;
+            left: 0;
+        }
+
+            .slds-col .uiInputCheckbox::after {
+                border: solid #e85ae8;
+            }
+
+        h2.cPreChat {
+            display: none;
+        }
+
+        h2.cPreChatExpert {
+            display: none;
+        }
+
+        .uiInput--select .Chat_test_Subject__c {
+            padding: 10px;
+            border-radius: 4px;
+            color: #898989;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .uiInput--select {
+            text-align: left;
+            position: absolute;
+            top: 2px;
+        }
+
+        .uiButton--default {
+            position: absolute;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 8px 0px;
+            border-radius: 25px;
+            padding-top: 4px;
+            height: 46px;
+            bottom: 7px;
+            width: 87%;
+            left: 21px;
+            box-shadow: none;
+            text-shadow: none;
+            background: #008ecf;
+            color: #ffffff;
+        }
+
+        .chatActionButton.medium.uiButton--default.uiButton.embeddedServiceLiveAgentStateChatAction {
+            left: 0px;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .uiButton--default:disabled {
+            cursor: default;
+            box-shadow: none;
+            text-shadow: none;
+            background: #b9b9b9;
+        }
+
+            .uiButton--default:disabled .label {
+                font-size: 16px;
+            }
+
+        .prechatUI.cPreChat .prechatContent {
+            margin: 20px;
+            text-align: left;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .prechatUI.cPreChatExpert .prechatContent {
+            margin: 20px;
+            text-align: left;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .prechatContent .fieldsList {
+            margin-top: 80px;
+        }
+
+        .uiInput--input .LastName.slds-style-inputtext,
+        .uiInput--input .MobilePhone.slds-style-inputtext,
+        .uiInput--input .FirstName.slds-style-inputtext {
+            padding: 10px;
+            margin: 0 0 0 0px;
+            width: 92%;
+            border: 1px solid #ccc;
+            margin-bottom: 5px;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input {
+            font-size: 14px;
+        }
+
+
+        .slds-grid .slds-col .slds-col {
+            padding-left: 20px;
+        }
+
+        .embeddedServiceHelpButton .helpButton .uiButton {
+            border-radius: 3px 3px 0px 0px;
+        }
+
+        .embeddedServiceHelpButton .helpButton .uiButton {
+            box-shadow: none;
+        }
+
+        .embeddedServiceSidebarHeader {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            border-radius: 0px;
+        }
+
+        .embeddedServiceSidebar.layout-docked .dockableContainer {
+            border-radius: 0px;
+        }
+
+        .slds-col {
+            padding-left: 25px;
+        }
+
+        .embeddedServiceSidebar.layout-docked .dockableContainer {
+            width: 320px;
+            max-height: 498px;
+            border-radius: 0px;
+        }
+
+
+
+        .routingSelect.select:active {
+            border: 1px solid #e8e8e8;
+            outline: none;
+        }
+
+        .uiButton--default .label {
+            color: #ffffff;
+        }
+
+        .embeddedServiceSidebarMinimizedDefaultUI.helpButton {
+            background-color: #e6007e;
+            box-shadow: none;
+            border: none;
+        }
+
+        .embeddedServiceSidebarMinimizedDefaultUI {
+            border-radius: 3px 3px 0px 0px;
+        }
+
+            .embeddedServiceSidebarMinimizedDefaultUI.minimizedContainer,
+            .embeddedServiceSidebarMinimizedDefaultUI.minimizedContainer:hover,
+            .embeddedServiceSidebarMinimizedDefaultUI.minimizedContainer:focus {
+                background-color: #e6007e;
+                text-decoration: none;
+                border: none;
+                box-shadow: none;
+            }
+
+        .helpButtonEnabled:focus .helpButtonLabel {
+            text-decoration: none;
+        }
+
+        .embeddedServiceHelpButton .uiButton .helpButtonLabel .message {
+            outline: none;
+            color: #ffffff;
+        }
+
+        .embeddedServiceIcon.x-small svg {
+            outline: none;
+        }
+
+        .embeddedServiceSidebarHeader .headerItem:focus:after {
+            border: none;
+        }
+
+        .embeddedServiceHelpButton .helpButton .uiButton,
+        .embeddedServiceSidebarHeader h2 {
+            font-size: 16px;
+        }
+
+        select.routingSelect option {
+            line-height: 10px;
+        }
+
+        .embeddedServiceSidebarExtendedHeader,
+        .embeddedServiceSidebar .headerItem,
+        .embeddedServiceSidebarHeader .shortHeaderContent {
+            background-color: #e6007e;
+        }
+
+        .embeddedServiceLiveAgentStateChat .messageArea:focus {
+            border: none;
+        }
+
+        .embeddedServiceSidebarMinimizedDefaultUI .minimizedText,
+        .embeddedServiceLiveAgentStateChatHeader .message,
+        .embeddedServiceLiveAgentStateChatPlaintextMessageDefaultUI.plaintextContent,
+        .embeddedServiceLiveAgentStateChatHeaderOption .optionName,
+        .embeddedServiceSidebarDialogState #dialogTextBody {
+            font-size: 16px;
+        }
+
+        .embeddedServiceSidebarHeader button:focus .headerTextContent,
+        .embeddedServiceSidebarButton .label {
+            text-decoration: none;
+        }
+
+        .embeddedServiceSidebarHeader .headerButton:focus:after {
+            border: none;
+        }
+
+        .embeddedServiceSidebarHeader .headerButton:focus:before,
+        .embeddedServiceSidebarHeader .headerButton:hover:before {
+            content: " ";
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 60%;
+            height: 60%;
+            opacity: .2;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .embeddedServiceLiveAgentStateChat .endChatContainer .endChatButton {
+            width: calc(100% - 48px);
+            height: 44px;
+            line-height: 19px;
+            margin: 10px 0px;
+        }
+
+        .embeddedServiceSidebarButton:not(:disabled):hover {
+            text-decoration: none;
+            box-shadow: none;
+        }
+
+        .embeddedServiceSidebarButton:not(:disabled):focus {
+            text-decoration: none;
+            box-shadow: none;
+        }
+
+        .embeddedServiceLiveAgentStateWaiting .loadingBall,
+        .embeddedServiceLiveAgentQueuePosition .embeddedServiceLoadingBalls .loadingBall,
+        .embeddedServiceLoadingBalls .loadingBall {
+            background-color: #e6007e;
+        }
+
+        .embeddedServiceLiveAgentStateChatInputFooter .chasitorText {
+            width: 95%;
+            font-family: kalatexatext;
+            font-size: 16px;
+        }
+
+        /*////////////////////////// link button //////////////////////////*/
+        .embeddedServiceLiveAgentStateChatAction.uiButton svg {
+            fill: #e6007e;
+        }
+
+        .embeddedServiceLiveAgentStateChatAction.uiButton:hover svg,
+        .embeddedServiceLiveAgentQueuePosition .embeddedServiceIcon > svg {
+            fill: #ffffff;
+        }
+
+        .embeddedServiceLiveAgentStateChatAction.uiButton:hover svg,
+        .embeddedServiceLiveAgentStateChatAction.uiButton:focus svg {
+            fill: #ffffff;
+        }
+
+
+        .chatActionButton.medium.embeddedServiceLiveAgentStateChatAction:hover:enabled {
+            background-color: #e6007e;
+            margin-top: 8px;
+        }
+
+        .embeddedServiceHelpButton .helpButton .helpButtonEnabled:hover::before,
+        .embeddedServiceHelpButton .helpButton .helpButtonEnabled:focus::before {
+            border-radius: 8px 8px 0 0 !important;
+        }
+
+        .chatActionButton.uiButton--default.uiButton.embeddedServiceLiveAgentStateChatAction {
+            left: 0px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        .chatActionButton.small.uiButton--default.uiButton.embeddedServiceLiveAgentStateChatAction:focus:enabled,
+        .chatActionButton.small.uiButton--default.uiButton.embeddedServiceLiveAgentStateChatAction:hover:enabled {
+            background-color: #e6007e;
+        }
+
+        .embeddedServiceLiveAgentStateChatEventMessage .eventMessage > .uiOutputRichText {
+            margin-bottom: 10px;
+            white-space: normal !important;
+            text-align: center;
+        }
+
+        .embeddedServiceLiveAgentStateChatAction.uiButton svg {
+            transition: fill .1s ease;
+        }
+
+        .chatActionButton.medium.uiButton--default.uiButton.embeddedServiceLiveAgentStateChatAction:focus {
+            background: #e6007e;
+            color: #ffffff;
+            outline: none;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        /* //////////////////////////////////////////////////////// */
+
+
+
+        /*///////////////////////// chang color ////////////////////////////////////////////*/
+
+        .embeddedServiceSidebarDialogState #dialogTextBody {
+            color: #58595b;
+        }
+
+        .embeddedServiceLiveAgentStateChatEventMessage .eventMessage {
+            margin: 3px 0 20px 0;
+            color: #79797b;
+        }
+
+        .embeddedServiceLiveAgentStateChatPlaintextMessageDefaultUI.agent.plaintextContent {
+            color: #58595b;
+        }
+
+        .prechatUI.cPreChat .prechatContent .fieldsList .css-label {
+            display: inline-block;
+            padding-left: 22px;
+            text-align: left;
+            margin-top: 58px;
+            uiInputSelect font-size: 14px;
+            color: #79797b;
+            cursor: pointer;
+        }
+
+        .prechatUI.cPreChatExpert .prechatContent .fieldsList .css-label {
+            display: inline-block;
+            padding-left: 22px;
+            text-align: left;
+            margin-top: 58px;
+            font-size: 14px;
+            color: #79797b;
+            cursor: pointer;
+        }
+
+        .embeddedServiceLiveAgentStateChatItem.agent .agentName {
+            text-align: left;
+            margin-left: 44px;
+            color: #79797b;
+        }
+
+        .embeddedServiceLiveAgentStateChatPlaintextMessageDefaultUI.chasitor.plaintextContent {
+            background: #008ecf;
+        }
+
+        .uiButton--default:hover:enabled {
+            background: #2f2870;
+            color: #ffffff;
+            outline: none;
+        }
+
+
+        /* button */
+
+
+
+        .embeddedServiceSidebarButton:not(:disabled):focus {
+            background: #008ecf;
+        }
+
+        .embeddedServiceSidebarButton:not(:disabled):hover {
+            background: #2f2870;
+        }
+
+        .embeddedServiceHelpButton .embeddedServiceIcon::before,
+        .embeddedServiceSidebarHeader #headerTextLabel,
+        .embeddedServiceSidebarHeader #headerSubtext,
+        .extended,
+        .message,
+        .embeddedServiceLiveAgentStateChatPlaintextMessageDefaultUI.chasitor.plaintextContent {
+            color: #ffff;
+        }
+
+
+        .embeddedServiceSidebarDialogState #dialogTextTitle {
+            color: #58595b;
+        }
+
+        /*
+        .embeddedServiceSidebarDialogState .dialogTextContainer #dialogTextBody {
+            display: none;
+        }
+
+        .embeddedServiceLiveAgentStateChatItem .nameAndTimeContent {
+            color:#79797b;
+        }
+
+        /* ///////// style prechat1-Title//////*/
+        .prechat1-Title {
+            position: absolute;
+            top: -110px;
+            left: -20px;
+        }
+
+        .prechat2-Title {
+            left: -20px;
+            position: absolute;
+            top: -82px;
+            z-index: -100;
+        }
+
+        /* //////loading ball/////// */
+
+        .embeddedServiceLoadingBalls .loadingBall.first {
+            position: relative;
+            width: 15px;
+            height: 16px;
+            margin: 0px 1px;
+            border-radius: 50% / 20%;
+            text-align: center;
+            display: inline-block;
+            animation: one 2.5s .5s infinite cubic-bezier(1, .015, .295, 1.225) alternate-reverse;
+            /* animation: ballanimate 2.25s infinite ease-in-out; */
+        }
+
+            .embeddedServiceLoadingBalls .loadingBall.first:before,
+            .typingIndicatorBall.first:before {
+                content: '';
+                position: absolute;
+                top: 8%;
+                bottom: 8%;
+                right: -4%;
+                left: -4%;
+                background: inherit;
+                border-radius: 20% / 50%;
+            }
+
+        .embeddedServiceLoadingBalls .loadingBall.second {
+            position: relative;
+            width: 15px;
+            height: 16px;
+            margin: 0px 5px;
+            border-radius: 50% / 20%;
+            text-align: center;
+            display: inline-block;
+            animation: two 2.5s .5s infinite cubic-bezier(1, .015, .295, 1.225) alternate-reverse;
+        }
+
+        .waitingStateContent .embeddedServiceLoadingBalls .loadingBall.second:before,
+        .typingIndicatorBall.second:before {
+            content: '';
+            position: absolute;
+            top: 8%;
+            bottom: 8%;
+            right: -4%;
+            left: -4%;
+            background: inherit;
+            border-radius: 20% / 50%;
+        }
+
+        .waitingStateContent .embeddedServiceLoadingBalls .loadingBall.third {
+            position: relative;
+            width: 15px;
+            height: 16px;
+            margin: 0px 1px;
+            border-radius: 50% / 20%;
+            text-align: center;
+            display: inline-block;
+            animation: three 2.5s .5s infinite cubic-bezier(1, .015, .295, 1.225) alternate-reverse;
+        }
+
+            .waitingStateContent .embeddedServiceLoadingBalls .loadingBall.third:before,
+            .typingIndicatorBall.third::before {
+                content: '';
+                position: absolute;
+                top: 8%;
+                bottom: 8%;
+                right: -4%;
+                left: -4%;
+                background: inherit;
+                border-radius: 20% / 50%;
+            }
+
+        /* //////typingIndicatorBall/////// */
+
+        .typingIndicatorBall.first {
+            position: relative;
+            width: 9px;
+            height: 9px;
+            margin: 0px 1px;
+            border-radius: 50% / 20%;
+            text-align: center;
+            display: inline-block;
+            animation: one 2.5s .5s infinite cubic-bezier(1, .015, .295, 1.225) alternate-reverse;
+            /* animation: ballanimate 2.25s infinite ease-in-out; */
+        }
+
+        .typingIndicatorBall.second {
+            position: relative;
+            width: 9px;
+            height: 9px;
+            margin: 0px 5px;
+            border-radius: 50% / 20%;
+            text-align: center;
+            display: inline-block;
+            animation: two 2.5s .5s infinite cubic-bezier(1, .015, .295, 1.225) alternate-reverse;
+        }
+
+        .typingIndicatorBall.third {
+            position: relative;
+            width: 9px;
+            height: 9px;
+            margin: 0px 1px;
+            border-radius: 50% / 20%;
+            text-align: center;
+            display: inline-block;
+            animation: three 2.5s .5s infinite cubic-bezier(1, .015, .295, 1.225) alternate-reverse;
+        }
+
+
+        keyframes one {
+            0%
+
+        {
+            background: #72bb6f;
+            transform: rotate(45deg);
+        }
+
+        25% {
+            background: #e6007e;
+            transform: rotate(135deg);
+        }
+
+        50% {
+            background: #008ecf;
+            transform: rotate(180deg);
+        }
+
+        75% {
+            background: #72bb6f;
+            transform: rotate(315deg);
+        }
+
+        100% {
+            background: #e6007e;
+            transform: rotate(404deg);
+        }
+
+        }
+
+        keyframes two {
+            0%
+
+        {
+            background: #e6007e;
+            transform: rotate(45deg);
+        }
+
+        25% {
+            background: #008ecf;
+            transform: rotate(135deg);
+        }
+
+        50% {
+            background: #72bb6f;
+            transform: rotate(180deg);
+        }
+
+        75% {
+            background: #e6007e;
+            transform: rotate(315deg);
+        }
+
+        100% {
+            background: #008ecf;
+            transform: rotate(404deg);
+        }
+
+        }
+
+        keyframes three {
+            0%
+
+        {
+            background: #008ecf;
+            transform: rotate(45deg);
+        }
+
+        25% {
+            background: #72bb6f;
+            transform: rotate(135deg);
+        }
+
+        50% {
+            background: #e6007e;
+            transform: rotate(180deg);
+        }
+
+        75% {
+            background: #008ecf;
+            transform: rotate(315deg);
+        }
+
+        100% {
+            background: #72bb6f;
+            transform: rotate(404deg);
+        }
+
+        }
+
+        .avatar {
+            background-image: url(https://mtlcrmportal--summer25.sandbox.file.force.com/servlet/servlet.ImageServer?id=015Ip000000LNid&oid=00DIp0000000PfN);
+        }
+
+        .dialog-button-0 {
+            border-radius: 25px;
+        }
+
+        .dialog-button-1 {
+            border-radius: 25px;
+        }
+
+        .slds-scope .fieldsList .checkmark:after {
+            left: 4px;
+            top: 0px;
+            width: 5px;
+            height: 9px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            -webkit-transform: rotate(45deg);
+            -ms-transform: rotate(45deg);
+            transform: rotate(45deg);
+        }
+
+        /* select offline */
+        .embeddedServiceSidebarFormField .uiInputSelect:after {
+            content: "";
+            border-right: 6px solid transparent;
+            border-left: 6px solid transparent;
+            border-top: 7px solid #0074bd;
+            right: 14px;
+            top: calc(50% + 6px);
+            padding: 0 0 2px;
+            position: absolute;
+            pointer-events: none;
+            display: none;
+        }
+
+        .embeddedServiceSidebarForm .fieldList {
+            margin: 0px 24px 0 12px;
+            padding: 0 0 15px;
+        }
+
+        .embeddedServiceSidebarFormField .slds-style-inputtext {
+            line-height: 30px;
+            box-sizing: border-box;
+            box-shadow: none;
+            display: block;
+        }
+
+        .embeddedServiceSidebarFormField .slds-style-inputtext,
+        .embeddedServiceSidebarFormField .slds-style-select {
+            background-color: #fff;
+            width: 100%;
+            color: #58595b;
+            font-size: 14px;
+            display: block;
+            height: 36px;
+            font-family: kalatexatext;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .slds-style-select.select {
+            -webkit-appearance: menulist;
+            -moz-appearance: menulist;
+            appearance: menulist;
+        }
+
+        .embeddedServiceSidebarFormField .slds-style-inputtext:focus,
+        .embeddedServiceSidebarFormField .slds-style-select:focus {
+            border: 1px solid rgb(221, 219, 218);
+            box-shadow: none;
+        }
+
+        .offlineSupportUI.embeddedServiceLiveAgentStateOfflineSupportDefaultUI .formContent.embeddedServiceSidebarForm .fieldList {
+            padding: 0px !important;
+        }
+
+
+        /* hide label subject */
+        .prechatUI.cPreChat .prechatContent .fieldsList .uiInput.uiInputSelect.uiInput--default.uiInput--select .uiLabel-left.form-element__label.uiLabel {
+            display: none;
+        }
+
+        .prechatUI.cPreChatExpert .prechatContent .fieldsList .uiInput.uiInputSelect.uiInput--default.uiInput--select .uiLabel-left.form-element__label.uiLabel {
+            display: none;
+        }
+
+
+
+        .prechatUI.cPreChat .prechatContent .fieldsList .routingSelect.select {
+            /* max-width: 280px; */
+            width: 100%;
+            border-radius: 3%;
+            padding: 5px;
+            outline: none;
+            color: #58595b;
+            border: 1px solid #e8e8e8;
+            font-size: 16px;
+            font-family: kalatexatext;
+        }
+
+        .prechatUI.cPreChatExpert .prechatContent .fieldsList .routingSelect.select {
+            /* max-width: 280px; */
+            width: 125%;
+            border-radius: 3%;
+            padding: 5px;
+            outline: none;
+            color: #58595b;
+            border: 1px solid #e8e8e8;
+            font-size: 16px;
+            font-family: kalatexatext;
+        }
+
+        .embeddedServiceSidebarFormField .uiInputSelect {
+            position: static;
+        }
+
+        /* background head img */
+        .backgroundImg {
+            background-position: 10px 10px !important;
+            background-color: #fff;
+        }
+
+        .embeddedServiceLiveAgentStateChatBubble.chasitor .chatContent {
+            background: #008ecf;
+        }
+
+        .embeddedServiceLiveAgentStateChatFileTransferMessage .fileInfo span {
+            color: #ffff;
+        }
+
+        .embeddedServiceSidebarHeader .headerText {
+            margin: 4px 0px 0px 0px;
+        }
+
+        select#subject_Webchat__c {
+            width: 100%;
+            border-radius: 3px;
+            padding: 6px;
+            outline: none;
+            color: #868686;
+            font-size: 14px;
+            font-family: kalatexatext;
+        }
+
+        .embeddedServiceLiveAgentStateChatInputFooter .chasitorText.textArealsFocused {
+            border-color: #008ecf;
+        }
+
+        .embeddedServiceSidebarFormField .uiInput .uiLabel-left {
+            font-size: 16px;
+            margin-left: 0px !important;
+        }
+
+        .embeddedServiceSidebarButton {
+            background: #008ecf;
+        }
+
+        .embeddedServiceSidebarFormField .uiInput .required,
+        .uiInputDefaultError .form-element__help,
+        .embeddedServiceSidebarFormField .has-error .slds-style-inputtext:not(:focus) {
+            color: #c00d0d;
+        }
+
+        .headerTextContent #headerTextLabel:before {
+            content: "เมืองไทยประกันชีวิต";
+        }
+
+        .headerTextContent:after {
+            content: "เมืองไทยประกันชีวิต";
+            font-size: 16px;
+            font-family: kalatexatext;
+        }
+
+        .headerTextContent span {
+            display: none;
+        }
+
+
+        /* button focus,hover */
+        .embeddedServiceSidebarButton.uiButton--inverse {
+            background: #008ecf;
+            border-radius: 25px;
+            display: block;
+        }
+
+            .embeddedServiceSidebarButton.uiButton--inverse .label {
+                color: #ffffff;
+            }
+
+            .embeddedServiceSidebarButton.uiButton--inverse:not(:disabled):focus {
+                background: #008ecf;
+            }
+
+            .embeddedServiceSidebarButton.uiButton--inverse:not(:disabled):hover {
+                background: #2f2870;
+            }
+
+        /*  */
+        .embeddedServiceLiveAgentStateChatHeader.alert .message {
+            font-size: 18px;
+        }
+    </style>
+
+<h3 style="color:coral">MTL STG Live Chat By iiG Support Team</h3>
+<h4 style="color:cornflowerblue">** จัดทำขึ้นเพื่อใช้ทดสอบฟังก์ชั่น Live Chat ของ MTL STG Sandbox</h4>
+<h4 style="color:darkcyan">** Public Date: 23/12/2022 18.00 น.</h4>
+<h4 style="color:brown">** หากพบปัญหาการใช้งานรบกวนติดต่อทีม iiG Support **</h4>
+
+    <script type='text/javascript' src='https://c.la1-c2cs-ukb.salesforceliveagent.com/content/g/js/47.0/deployment.js'></script>
+    <script type='text/javascript' src='https://c.la1-c2cs-ukb.salesforceliveagent.com/content/g/js/47.0/prechat.js'></script>
+    <script type='text/javascript' src='https://service.force.com/embeddedservice/5.0/esw.min.js'></script>
+    <script type='text/javascript'>
+
+        var initESW = function (gslbBaseURL) {
+            embedded_svc.settings.displayHelpButton = true; //Or false
+            embedded_svc.settings.language = ''; //For example, enter 'en' or 'en-US'
+
+            // --- START: Conditional Logic to Skip Pre-chat ---
+            const urlParams = new URLSearchParams(window.location.search);
+            const shouldSkipPrechat = urlParams.get('skip_prechat');
+
+            if (shouldSkipPrechat === 'true') {
+                console.log("Condition met. Skipping pre-chat form by providing data.");
+
+                // Pre-populate all required fields to skip the form.
+                // IMPORTANT: Replace these with the actual API names of your fields.
+                embedded_svc.settings.prepopulatedPrechatFields = {
+                    FirstName: "John (from code)",
+                    LastName: "Doe",
+                    Email: "john.doe@example.com",
+                    Subject: "Help Request (Skipped Form)"
+                };
+
+//hidden pre-chat
+//embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({
+//  Hidden1: "value one",
+//  Hidden2: "value two",
+//  Hidden3: "value three",
+//  Hidden4: "value four",
+//});
+
+                // Since we are skipping the form, we must manually set the button ID for routing.
+                // IMPORTANT: Replace this with the actual button ID you want to route to.
+                embedded_svc.settings.buttonId = '573Ip000000GmcM'; 
+
+            } else {
+                console.log("Condition not met. The pre-chat form will be shown.");
+                // Settings for Chat (Original logic with dynamic routing)
+                embedded_svc.settings.directToButtonRouting = function (prechatFormData) {
+                    var routing = document.getElementsByClassName("routingSelect");
+                    console.log("button[1] : " + routing[0]);
+                    var button = routing[0].selectedOptions[0].value.split(",");
+                    console.log('button:', button[1]);
+                    return button[1];
+                };
+            }
+            // --- END: Conditional Logic ---
+
+            embedded_svc.settings.defaultMinimizedText = 'แชทกับเรา'; //(Defaults to Chat with an Expert)
+            embedded_svc.settings.disabledMinimizedText = 'ฝากข้อมูลเพื่อติดต่อกลับ'; //(Defaults to Agent Offline)
+
+
+            //var routing = document.getElementsByClassName("routingSelect");
+            // console.log("button[1] : " + routing);
+            //console.log('routing:',routing[0].selectedOptions[0].value);
+            // var button = routing.selectedOptions[0].value.split(",");
+            //  embedded_svc.settings.defaultMinimizedText = button[1];
+
+
+            //embedded_svc.settings.prepopulatedPrechatFields = {}; //Sets the auto-population of pre-chat form fields
+            embedded_svc.settings.fallbackRouting = ['']; //An array of button IDs, user IDs, or userId_buttonId
+            embedded_svc.settings.offlineSupportMinimizedText = 'ฝากข้อมูลเพื่อติดต่อกลับ'; //(Defaults to Contact Us)
+
+            embedded_svc.settings.enabledFeatures = ['LiveAgent'];
+            embedded_svc.settings.entryFeature = 'LiveAgent';
+
+            embedded_svc.settings.extraPrechatFormDetails = [
+                {
+                    "label": "Topic",
+                    "transcriptFields": ["Subject__c"],
+                    "displayToAgent": true
+                },
+                {
+                    "label": "Consent",
+                    "transcriptFields": ["Consent__c"],
+                    "displayToAgent": true
+                }
+            ];
+            document.addEventListener(
+                "setCustomField",
+                function (event) {
+                    console.log('event.detail.Topic ' + event.detail.Topic);
+                    embedded_svc.settings.extraPrechatFormDetails[0].value = event.detail.Topic;
+                    embedded_svc.settings.extraPrechatFormDetails[1].value = event.detail.Consent;
+
+                    embedded_svc.settings.fallbackRouting[0] = event.detail.ButtonId;
+
+                    // Fire startChat callback.
+                    event.detail.callback();
+                },
+                false
+            );
+
+            embedded_svc.init(
+                'https://mtlcrmportal--summer25.sandbox.my.salesforce.com',
+                'https://mtlcrmportal--summer25.sandbox.my.site.com/',
+                gslbBaseURL,
+                '00DIp0000000PfN',
+                'Chat_Support_Group',
+                {
+                    baseLiveAgentContentURL: 'https://c.la1-c1cs-it4.salesforceliveagent.com/content',
+                    deploymentId: '572Ip000000Gmak',
+                    buttonId: '573Ip000000GmcM',
+                    baseLiveAgentURL: 'https://d.la1-c1cs-it4.salesforceliveagent.com/chat',
+                    eswLiveAgentDevName: 'Chat_Support_Group',
+                    isOfflineSupportEnabled: true
+                }
+            );
+        };
+
+        if (!window.embedded_svc) {
+            var s = document.createElement('script');
+            s.setAttribute('src', 'https://mtlcrmportal--summer25.sandbox.my.salesforce.com/embeddedservice/5.0/esw.min.js');
+            s.onload = function () {
+                initESW(null);
+            };
+            document.body.appendChild(s);
+        } else {
+            initESW('https://service.force.com');
+        }
+
+    </script>
+</html>
+

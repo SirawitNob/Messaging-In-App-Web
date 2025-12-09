@@ -1,0 +1,22 @@
+{
+  "name": "mtl_poc",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "NGROK_AUTHTOKEN=2qvx0OiRiqPb4NY9zcwISLlxCgg_2Ka4MPMbzNdFXQJGWuBbN nodemon server.js",
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@ngrok/ngrok": "^1.5.1",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "ngrok": "^5.0.0-beta.2",
+    "nodemon": "^3.1.10"
+  },
+  "keywords": [],
+  "description": ""
+}

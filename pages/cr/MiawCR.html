@@ -1,0 +1,70 @@
+<html>
+    <body>
+        <h3 style="color:coral">MTL STG Live Chat By iiG Support Team</h3>
+        <h4 style="color:cornflowerblue">** จัดทำขึ้นเพื่อใช้ทดสอบฟังก์ชั่น Live Chat ของ MTL STG Sandbox</h4>
+        <h4 style="color:darkcyan">** Public Date: 23/12/2022 18.00 น.</h4>
+        <h4 style="color:brown">** หากพบปัญหาการใช้งานรบกวนติดต่อทีม iiG Support **</h4>
+
+        <button onclick="startChat()">Start Chat</button>
+
+    <script type='text/javascript'>
+        var chatInitialized = false;
+        var chatListenerAdded = false;
+
+        function initEmbeddedMessaging() {
+            if (chatInitialized) {
+                setTimeout(() => {
+                    embeddedservice_bootstrap.utilAPI.launchChat();
+                }, 100);
+                return;
+            }
+            chatInitialized = true;
+            try {
+                embeddedservice_bootstrap.settings.language = 'en_US';
+                embeddedservice_bootstrap.settings.prechatGUI = { skip: true };
+
+                embeddedservice_bootstrap.init(
+	    			'00DIp0000000PfN',
+	    			'MiawCR',
+	    			'https://mtlcrmportal--summer25.sandbox.my.site.com/ESWMiawCR1752035462885',
+	    			{
+	    				scrt2URL: 'https://mtlcrmportal--summer25.sandbox.my.salesforce-scrt.com'
+	    			}
+                );
+            } catch (err) {
+                console.error('Error loading Embedded Messaging: ', err);
+            }
+        }
+
+        function isScriptLoaded(src) {
+            return document.querySelector('script[src="' + src + '"]') ? true : false;
+        }
+
+        function startChat() {
+            if (!chatListenerAdded) {
+                chatListenerAdded = true;
+                window.addEventListener("onEmbeddedMessagingReady", () => {
+                    console.log("onEmbeddedMessagingReady event received. Will launch chat shortly.");
+                    setTimeout(() => {
+                        console.log("Attempting to launch chat now.");
+                        embeddedservice_bootstrap.utilAPI.launchChat();
+                    }, 100);
+                });
+            }
+
+            var bootstrapScript = 'https://mtlcrmportal--summer25.sandbox.my.site.com/ESWMiawCR1752035462885/assets/js/bootstrap.min.js';
+            if (!isScriptLoaded(bootstrapScript)) {
+                var script = document.createElement('script');
+                script.src = bootstrapScript;
+                script.onload = function () {
+                    initEmbeddedMessaging();
+                };
+                document.head.appendChild(script);
+            } else {
+                initEmbeddedMessaging();
+            }
+        }
+    </script>
+
+    </body>
+</html>

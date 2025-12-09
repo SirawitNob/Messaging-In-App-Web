@@ -1,0 +1,33 @@
+<html>
+    <body>
+        <h3 style="color:coral">MTL POC Messaging In App Web</h3>
+        <h4 style="color:cornflowerblue">** จัดทำขึ้นเพื่อใช้ทดสอบฟังก์ชั่น Miaw ของ MTL Summer25 Sandbox</h4>
+        <h4 style="color:darkcyan">** Public Date: 08/07/2025 10.00 น.</h4>
+        <h4 style="color:brown">** Host on LocalHost & NGROK **</h4>
+
+<script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+
+			embeddedservice_bootstrap.init(
+				'00DIp0000000PfN',
+				'Miaw',
+				'https://mtlcrmportal--summer25.sandbox.my.site.com/ESWMiaw1751603297371',
+				{
+					scrt2URL: 'https://mtlcrmportal--summer25.sandbox.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://mtlcrmportal--summer25.sandbox.my.site.com/ESWMiaw1751603297371/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+
+
+
+
+    </body>
+</html>
